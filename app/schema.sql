@@ -85,3 +85,53 @@ CREATE TABLE IF NOT EXISTS findings (
     message     text NOT NULL,
     PRIMARY KEY (version, scenario_id, run_date, detector, rule, subject)
 );
+
+-- Runs the agent is evaluated on. Holds no labels.
+CREATE TABLE IF NOT EXISTS agent_cases (
+    case_set    text NOT NULL,  -- dev or final
+    position    smallint NOT NULL,
+    scenario_id text NOT NULL,
+    run_date    date NOT NULL,
+    PRIMARY KEY (case_set, position)
+);
+
+-- The one run the agent's views show, plus the days before it.
+CREATE TABLE IF NOT EXISTS current_case (
+    only_row    boolean PRIMARY KEY DEFAULT true CHECK (only_row),
+    scenario_id text NOT NULL,
+    run_date    date NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS investigations (
+    investigation_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    case_set      text,           -- null for a single run
+    scenario_id   text NOT NULL,
+    run_date      date NOT NULL,
+    model         text NOT NULL,
+    code_hash     text NOT NULL,  -- prompt, tools and settings used
+    status        text NOT NULL DEFAULT 'running',  -- running, done, invalid or failed
+    started_at    timestamptz NOT NULL DEFAULT now(),
+    seconds       double precision,
+    input_tokens  bigint,
+    output_tokens bigint,         -- includes thinking
+    cost_usd      double precision,  -- estimate at paid-tier prices
+    diagnosis     jsonb,
+    error         text,
+    decision      text CHECK (decision IN ('approved', 'rejected')),
+    decision_note text,
+    decided_at    timestamptz
+);
+
+CREATE TABLE IF NOT EXISTS investigation_steps (
+    investigation_id bigint NOT NULL REFERENCES investigations,
+    step          smallint NOT NULL,
+    kind          text NOT NULL,  -- model, tool or report
+    name          text NOT NULL,
+    input         text,
+    output        text NOT NULL,
+    input_tokens  bigint NOT NULL DEFAULT 0,
+    output_tokens bigint NOT NULL DEFAULT 0,
+    cost_usd      double precision NOT NULL DEFAULT 0,
+    seconds       double precision NOT NULL,
+    PRIMARY KEY (investigation_id, step)
+);

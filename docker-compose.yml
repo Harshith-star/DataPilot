@@ -17,7 +17,7 @@ services:
 
   app: &app
     build: .
-    image: datapilot-app:0.2.0
+    image: datapilot-app:0.3.0
     depends_on:
       db:
         condition: service_healthy
@@ -46,6 +46,27 @@ services:
       - ./data/scenarios:/data/scenarios
       - ./data/evaluation:/data/evaluation
     command: ["python", "evaluate.py"]
+
+  # The investigating agent. It gets no data folders and no ./app code, so
+  # labels, inject.py and evaluation files do not exist in this container.
+  agent:
+    <<: *app
+    profiles: ["agent"]
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}   # used to save steps; the LLM's tools use the reader
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+      AGENT_DB_PASSWORD: ${AGENT_DB_PASSWORD:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTEST_ADDOPTS: "-p no:cacheprovider"
+    working_dir: /agent
+    volumes:
+      - ./agent:/agent:ro
+      - ./app/schema.sql:/pipeline_schema.sql:ro   # table definitions, for the tests
+    mem_limit: 1g
+    command: ["python", "investigate.py"]
 
 volumes:
   pgdata:

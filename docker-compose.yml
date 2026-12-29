@@ -88,5 +88,15 @@ services:
       - "127.0.0.1:${DASHBOARD_PORT:-8501}:8501"   # this computer only: there is no login
     mem_limit: 1g
 
+  # The Olist e-commerce module. Its tables are in the olist schema.
+  ecommerce:
+    <<: *app
+    profiles: ["ecommerce"]
+    working_dir: /ecommerce
+    volumes:
+      - ./ecommerce:/ecommerce:ro
+      - ./data/olist:/data/olist:ro   # read-only: raw files can never be modified
+    command: ["python", "load.py"]
+
 volumes:
   pgdata:

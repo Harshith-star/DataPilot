@@ -89,3 +89,36 @@ CREATE TABLE IF NOT EXISTS quality_results (
     found      bigint NOT NULL,
     checked    bigint NOT NULL
 );
+
+-- Anomaly experiment. Each set mixes real orders with faulty copies under new
+-- case numbers. Which cases are faulty is NOT stored in the database.
+CREATE TABLE IF NOT EXISTS anomaly_orders (
+    case_set       text,  -- tuning or test
+    case_id        integer,
+    customer_state text,
+    total_payment  double precision,
+    installments   integer,
+    PRIMARY KEY (case_set, case_id)
+);
+CREATE TABLE IF NOT EXISTS anomaly_items (
+    case_set     text,
+    case_id      integer,
+    item         integer,
+    price        double precision,
+    freight      double precision,
+    weight_g     double precision,
+    category     text,
+    seller_state text,
+    PRIMARY KEY (case_set, case_id, item)
+);
+CREATE TABLE IF NOT EXISTS anomaly_scores (
+    case_set text,
+    case_id  integer,
+    rules    double precision[] NOT NULL,  -- one deviation per rule, in the order of detectors.RULES
+    ml       double precision[] NOT NULL,  -- one score per forest tried; higher is more unusual
+    PRIMARY KEY (case_set, case_id)
+);
+CREATE TABLE IF NOT EXISTS anomaly_settings (
+    only_row boolean PRIMARY KEY DEFAULT true CHECK (only_row),
+    settings jsonb NOT NULL
+);

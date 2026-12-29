@@ -98,5 +98,16 @@ services:
       - ./data/olist:/data/olist:ro   # read-only: raw files can never be modified
     command: ["python", "load.py"]
 
+  # Only for making faulty orders and comparing detectors. The labels are in
+  # data/olist_evaluation, which the ecommerce service above cannot see.
+  ecommerce-lab:
+    <<: *app
+    profiles: ["ecommerce-lab"]
+    working_dir: /ecommerce
+    volumes:
+      - ./ecommerce:/ecommerce:ro
+      - ./data/olist_evaluation:/data/olist_evaluation
+    command: ["python", "compare.py"]
+
 volumes:
   pgdata:

@@ -45,6 +45,7 @@ services:
       - ./data/raw:/data/raw:ro
       - ./data/scenarios:/data/scenarios
       - ./data/evaluation:/data/evaluation
+      - ./demo:/demo   # written by export_demo.py
     command: ["python", "evaluate.py"]
 
   # The investigating agent. It gets no data folders and no ./app code, so
@@ -67,6 +68,25 @@ services:
       - ./app/schema.sql:/pipeline_schema.sql:ro   # table definitions, for the tests
     mem_limit: 1g
     command: ["python", "investigate.py"]
+
+  # Shows saved results. It gets no Gemini key and no data folders.
+  dashboard:
+    build: ./dashboard
+    image: datapilot-dashboard:0.1.0
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+    volumes:
+      - ./dashboard:/dashboard:ro
+      - ./demo/evaluation.json:/demo/evaluation.json:ro
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8501}:8501"   # this computer only: there is no login
+    mem_limit: 1g
 
 volumes:
   pgdata:

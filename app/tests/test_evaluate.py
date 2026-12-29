@@ -14,7 +14,7 @@ D1, D2, D3 = (date(2024, 3, d) for d in (1, 2, 3))
 def test_only_the_injector_and_evaluator_mention_labels():
     users = {p.name for p in APP.glob("*.py")
              if any(w in p.read_text().lower() for w in ("/data/evaluation", "label_dir", "labels_"))}
-    assert users == {"inject.py", "evaluate.py", "evaluate_agent.py"}
+    assert users == {"inject.py", "evaluate.py", "evaluate_agent.py", "export_demo.py"}
     for name in ("pipeline.py", "detect.py"):
         code = (APP / name).read_text()
         assert "import inject" not in code and "import evaluate" not in code

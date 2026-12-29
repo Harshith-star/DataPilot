@@ -1,0 +1,158 @@
+{
+ "detector": [
+  {
+   "version": 1,
+   "month": "March 2024",
+   "method": "rules",
+   "clean_days": 31,
+   "precision": 0.5263157894736842,
+   "recall": 1.0,
+   "f1": 0.6896551724137931,
+   "false_alarms": 18,
+   "new_finding_recall": 0.85,
+   "recall_by_fault": {
+    "duplicates": "4/4",
+    "missing_rows": "4/4",
+    "nulls": "4/4",
+    "renamed_column": "4/4",
+    "wrong_values": "4/4"
+   }
+  },
+  {
+   "version": 1,
+   "month": "March 2024",
+   "method": "ML",
+   "clean_days": 31,
+   "precision": 0.4222222222222222,
+   "recall": 0.95,
+   "f1": 0.5846153846153845,
+   "false_alarms": 26,
+   "new_finding_recall": 0.1,
+   "recall_by_fault": {
+    "duplicates": "4/4",
+    "missing_rows": "4/4",
+    "nulls": "4/4",
+    "renamed_column": "3/4",
+    "wrong_values": "4/4"
+   }
+  },
+  {
+   "version": 1,
+   "month": "March 2024",
+   "method": "rules + ML",
+   "clean_days": 31,
+   "precision": 0.43478260869565216,
+   "recall": 1.0,
+   "f1": 0.6060606060606061,
+   "false_alarms": 26,
+   "new_finding_recall": 0.85,
+   "recall_by_fault": {
+    "duplicates": "4/4",
+    "missing_rows": "4/4",
+    "nulls": "4/4",
+    "renamed_column": "4/4",
+    "wrong_values": "4/4"
+   }
+  },
+  {
+   "version": 2,
+   "month": "April 2024",
+   "method": "rules",
+   "clean_days": 30,
+   "precision": 1.0,
+   "recall": 0.8,
+   "f1": 0.888888888888889,
+   "false_alarms": 0,
+   "new_finding_recall": 0.75,
+   "recall_by_fault": {
+    "duplicates": "4/4",
+    "missing_rows": "2/4",
+    "nulls": "4/4",
+    "renamed_column": "4/4",
+    "wrong_values": "2/4"
+   }
+  },
+  {
+   "version": 2,
+   "month": "April 2024",
+   "method": "ML",
+   "clean_days": 30,
+   "precision": 0.8571428571428571,
+   "recall": 0.3,
+   "f1": 0.4444444444444444,
+   "false_alarms": 1,
+   "new_finding_recall": 0.25,
+   "recall_by_fault": {
+    "duplicates": "4/4",
+    "missing_rows": "1/4",
+    "nulls": "0/4",
+    "renamed_column": "0/4",
+    "wrong_values": "1/4"
+   }
+  },
+  {
+   "version": 2,
+   "month": "April 2024",
+   "method": "rules + ML",
+   "clean_days": 30,
+   "precision": 0.9411764705882353,
+   "recall": 0.8,
+   "f1": 0.8648648648648648,
+   "false_alarms": 1,
+   "new_finding_recall": 0.75,
+   "recall_by_fault": {
+    "duplicates": "4/4",
+    "missing_rows": "2/4",
+    "nulls": "4/4",
+    "renamed_column": "4/4",
+    "wrong_values": "2/4"
+   }
+  }
+ ],
+ "agent": {
+  "agent": "18/19",
+  "baseline": "14/19",
+  "by_type": {
+   "duplicates": {
+    "agent": "4/4",
+    "baseline": "4/4"
+   },
+   "missing_rows": {
+    "agent": "2/2",
+    "baseline": "0/2"
+   },
+   "no_fault_or_unclear": {
+    "agent": "2/3",
+    "baseline": "0/3"
+   },
+   "nulls": {
+    "agent": "4/4",
+    "baseline": "4/4"
+   },
+   "renamed_column": {
+    "agent": "4/4",
+    "baseline": "4/4"
+   },
+   "wrong_values": {
+    "agent": "2/2",
+    "baseline": "2/2"
+   }
+  },
+  "evidence_matched": "41/41",
+  "average_seconds": 16.339268572525867,
+  "average_cost_usd": 0.003430184210526316,
+  "average_tool_calls": 5.105263157894737,
+  "interrupted_attempts": 1,
+  "interrupted_cost_usd": 0.0003302
+ },
+ "limitations": [
+  "All faults are simulated copies of real days, and the delivery logs are simulated too.",
+  "Every simulated fault except a renamed column leaves a clear log line. Real logs may not, so the agent's score is probably flattering. The baseline does not read logs.",
+  "The test sets are small: 20 detector faults (4 per type), and 19 agent runs scored once. The agent's answers can vary between runs.",
+  "The final detector still misses row losses of up to 35% and small distance errors.",
+  "The agent was only tested on faults the detector caught, so missed faults never reach it.",
+  "The agent's one wrong answer called a quiet clean day missing rows.",
+  "The baseline checks nulls before row drops. The opposite order would have scored 15 of 19.",
+  "A matching quote shows the evidence is real, not that the reasoning is right."
+ ]
+}

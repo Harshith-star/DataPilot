@@ -1,0 +1,40 @@
+# The dashboard with saved results. Needs no .env, data download or API key.
+#   docker compose -f docker-compose.demo.yml up --build
+name: datapilot-demo
+
+services:
+  db:
+    image: postgres:16.6-bookworm
+    environment:
+      POSTGRES_USER: demo
+      POSTGRES_DB: demo
+      POSTGRES_HOST_AUTH_METHOD: trust   # no password: throwaway data, and no port is published
+    tmpfs:
+      - /var/lib/postgresql/data   # in memory, so the demo leaves no volume behind
+    volumes:
+      - ./app/schema.sql:/docker-entrypoint-initdb.d/1_schema.sql:ro
+      - ./demo/demo.sql:/docker-entrypoint-initdb.d/2_demo.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "psql -h 127.0.0.1 -U demo -d demo -c 'SELECT 1 FROM investigations LIMIT 1'"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  dashboard:
+    build: ./dashboard
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: demo
+      PGDATABASE: demo
+      DEMO: "1"
+    volumes:
+      - ./dashboard:/dashboard:ro
+      - ./demo/evaluation.json:/demo/evaluation.json:ro
+      - ./app/schema.sql:/demo/schema.sql:ro   # the last two are for the tests
+      - ./demo/demo.sql:/demo/demo.sql:ro
+    ports:
+      - "127.0.0.1:${DASHBOARD_PORT:-8502}:8501"
+    mem_limit: 1g

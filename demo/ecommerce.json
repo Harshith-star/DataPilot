@@ -1,0 +1,695 @@
+{
+ "credit": "Brazilian E-Commerce Public Dataset by Olist, CC BY-NC-SA 4.0",
+ "rows": {
+  "orders": 99441,
+  "order_items": 112650,
+  "payments": 103886,
+  "customers": 99441,
+  "products": 32951,
+  "sellers": 3095,
+  "order_summary": 99441
+ },
+ "quality": [
+  {
+   "area": "links",
+   "check_name": "orders: customer_id not in customers",
+   "kind": "fault",
+   "found": 0,
+   "checked": 73248
+  },
+  {
+   "area": "links",
+   "check_name": "order_items: product_id not in products",
+   "kind": "fault",
+   "found": 0,
+   "checked": 82936
+  },
+  {
+   "area": "links",
+   "check_name": "order_items: seller_id not in sellers",
+   "kind": "fault",
+   "found": 0,
+   "checked": 82936
+  },
+  {
+   "area": "links",
+   "check_name": "order_items: order_id not in orders (whole file, no date)",
+   "kind": "fault",
+   "found": 0,
+   "checked": 112650
+  },
+  {
+   "area": "links",
+   "check_name": "payments: order_id not in orders (whole file, no date)",
+   "kind": "fault",
+   "found": 0,
+   "checked": 103886
+  },
+  {
+   "area": "links",
+   "check_name": "orders with no items, created",
+   "kind": "info",
+   "found": 5,
+   "checked": 5
+  },
+  {
+   "area": "links",
+   "check_name": "orders with no items, other statuses",
+   "kind": "fault",
+   "found": 0,
+   "checked": 72273
+  },
+  {
+   "area": "links",
+   "check_name": "orders with no items, canceled or unavailable",
+   "kind": "info",
+   "found": 628,
+   "checked": 970
+  },
+  {
+   "area": "links",
+   "check_name": "orders with no payments, other statuses",
+   "kind": "fault",
+   "found": 0,
+   "checked": 72278
+  },
+  {
+   "area": "links",
+   "check_name": "orders with no payments, canceled or unavailable",
+   "kind": "info",
+   "found": 0,
+   "checked": 970
+  },
+  {
+   "area": "duplicates",
+   "check_name": "orders: extra rows with the same order_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 73248
+  },
+  {
+   "area": "duplicates",
+   "check_name": "order_items: extra rows with the same order_id + order_item_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 82936
+  },
+  {
+   "area": "duplicates",
+   "check_name": "payments: extra rows with the same order_id + payment_sequential",
+   "kind": "fault",
+   "found": 0,
+   "checked": 76761
+  },
+  {
+   "area": "duplicates",
+   "check_name": "customers: extra rows with the same customer_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 73248
+  },
+  {
+   "area": "duplicates",
+   "check_name": "products: extra rows with the same product_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 24841
+  },
+  {
+   "area": "duplicates",
+   "check_name": "sellers: extra rows with the same seller_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 2360
+  },
+  {
+   "area": "nulls",
+   "check_name": "orders: order_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 73248
+  },
+  {
+   "area": "nulls",
+   "check_name": "orders: customer_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 73248
+  },
+  {
+   "area": "nulls",
+   "check_name": "orders: order_status",
+   "kind": "fault",
+   "found": 0,
+   "checked": 73248
+  },
+  {
+   "area": "nulls",
+   "check_name": "orders: order_purchase_timestamp",
+   "kind": "fault",
+   "found": 0,
+   "checked": 73248
+  },
+  {
+   "area": "nulls",
+   "check_name": "orders: order_approved_at, status says it happened",
+   "kind": "fault",
+   "found": 14,
+   "checked": 72273
+  },
+  {
+   "area": "nulls",
+   "check_name": "orders: order_approved_at, not expected yet",
+   "kind": "info",
+   "found": 66,
+   "checked": 975
+  },
+  {
+   "area": "nulls",
+   "check_name": "orders: order_delivered_carrier_date, status says it happened",
+   "kind": "fault",
+   "found": 2,
+   "checked": 71746
+  },
+  {
+   "area": "nulls",
+   "check_name": "orders: order_delivered_carrier_date, not expected yet",
+   "kind": "info",
+   "found": 1432,
+   "checked": 1502
+  },
+  {
+   "area": "nulls",
+   "check_name": "orders: order_delivered_customer_date, status says it happened",
+   "kind": "fault",
+   "found": 2,
+   "checked": 70853
+  },
+  {
+   "area": "nulls",
+   "check_name": "orders: order_delivered_customer_date, not expected yet",
+   "kind": "info",
+   "found": 2394,
+   "checked": 2395
+  },
+  {
+   "area": "nulls",
+   "check_name": "orders: order_estimated_delivery_date",
+   "kind": "fault",
+   "found": 0,
+   "checked": 73248
+  },
+  {
+   "area": "nulls",
+   "check_name": "order_items: order_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 82936
+  },
+  {
+   "area": "nulls",
+   "check_name": "order_items: order_item_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 82936
+  },
+  {
+   "area": "nulls",
+   "check_name": "order_items: product_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 82936
+  },
+  {
+   "area": "nulls",
+   "check_name": "order_items: seller_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 82936
+  },
+  {
+   "area": "nulls",
+   "check_name": "order_items: shipping_limit_date",
+   "kind": "fault",
+   "found": 0,
+   "checked": 82936
+  },
+  {
+   "area": "nulls",
+   "check_name": "order_items: price",
+   "kind": "fault",
+   "found": 0,
+   "checked": 82936
+  },
+  {
+   "area": "nulls",
+   "check_name": "order_items: freight_value",
+   "kind": "fault",
+   "found": 0,
+   "checked": 82936
+  },
+  {
+   "area": "nulls",
+   "check_name": "payments: order_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 76761
+  },
+  {
+   "area": "nulls",
+   "check_name": "payments: payment_sequential",
+   "kind": "fault",
+   "found": 0,
+   "checked": 76761
+  },
+  {
+   "area": "nulls",
+   "check_name": "payments: payment_type",
+   "kind": "fault",
+   "found": 0,
+   "checked": 76761
+  },
+  {
+   "area": "nulls",
+   "check_name": "payments: payment_installments",
+   "kind": "fault",
+   "found": 0,
+   "checked": 76761
+  },
+  {
+   "area": "nulls",
+   "check_name": "payments: payment_value",
+   "kind": "fault",
+   "found": 0,
+   "checked": 76761
+  },
+  {
+   "area": "nulls",
+   "check_name": "customers: customer_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 73248
+  },
+  {
+   "area": "nulls",
+   "check_name": "customers: customer_unique_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 73248
+  },
+  {
+   "area": "nulls",
+   "check_name": "customers: customer_zip_code_prefix",
+   "kind": "fault",
+   "found": 0,
+   "checked": 73248
+  },
+  {
+   "area": "nulls",
+   "check_name": "customers: customer_city",
+   "kind": "fault",
+   "found": 0,
+   "checked": 73248
+  },
+  {
+   "area": "nulls",
+   "check_name": "customers: customer_state",
+   "kind": "fault",
+   "found": 0,
+   "checked": 73248
+  },
+  {
+   "area": "nulls",
+   "check_name": "products: product_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 24841
+  },
+  {
+   "area": "nulls",
+   "check_name": "products: product_category_name",
+   "kind": "fault",
+   "found": 554,
+   "checked": 24841
+  },
+  {
+   "area": "nulls",
+   "check_name": "products: product_name_lenght",
+   "kind": "fault",
+   "found": 554,
+   "checked": 24841
+  },
+  {
+   "area": "nulls",
+   "check_name": "products: product_description_lenght",
+   "kind": "fault",
+   "found": 554,
+   "checked": 24841
+  },
+  {
+   "area": "nulls",
+   "check_name": "products: product_photos_qty",
+   "kind": "fault",
+   "found": 554,
+   "checked": 24841
+  },
+  {
+   "area": "nulls",
+   "check_name": "products: product_weight_g",
+   "kind": "fault",
+   "found": 2,
+   "checked": 24841
+  },
+  {
+   "area": "nulls",
+   "check_name": "products: product_length_cm",
+   "kind": "fault",
+   "found": 2,
+   "checked": 24841
+  },
+  {
+   "area": "nulls",
+   "check_name": "products: product_height_cm",
+   "kind": "fault",
+   "found": 2,
+   "checked": 24841
+  },
+  {
+   "area": "nulls",
+   "check_name": "products: product_width_cm",
+   "kind": "fault",
+   "found": 2,
+   "checked": 24841
+  },
+  {
+   "area": "nulls",
+   "check_name": "sellers: seller_id",
+   "kind": "fault",
+   "found": 0,
+   "checked": 2360
+  },
+  {
+   "area": "nulls",
+   "check_name": "sellers: seller_zip_code_prefix",
+   "kind": "fault",
+   "found": 0,
+   "checked": 2360
+  },
+  {
+   "area": "nulls",
+   "check_name": "sellers: seller_city",
+   "kind": "fault",
+   "found": 0,
+   "checked": 2360
+  },
+  {
+   "area": "nulls",
+   "check_name": "sellers: seller_state",
+   "kind": "fault",
+   "found": 0,
+   "checked": 2360
+  },
+  {
+   "area": "negative",
+   "check_name": "order_items: price below 0",
+   "kind": "fault",
+   "found": 0,
+   "checked": 82936
+  },
+  {
+   "area": "negative",
+   "check_name": "order_items: freight_value below 0",
+   "kind": "fault",
+   "found": 0,
+   "checked": 82936
+  },
+  {
+   "area": "negative",
+   "check_name": "payments: payment_value below 0",
+   "kind": "fault",
+   "found": 0,
+   "checked": 76761
+  },
+  {
+   "area": "negative",
+   "check_name": "payments: payment_installments below 0",
+   "kind": "fault",
+   "found": 0,
+   "checked": 76761
+  },
+  {
+   "area": "negative",
+   "check_name": "products: product_weight_g below 0",
+   "kind": "fault",
+   "found": 0,
+   "checked": 24839
+  },
+  {
+   "area": "negative",
+   "check_name": "products: product_length_cm below 0",
+   "kind": "fault",
+   "found": 0,
+   "checked": 24839
+  },
+  {
+   "area": "negative",
+   "check_name": "products: product_height_cm below 0",
+   "kind": "fault",
+   "found": 0,
+   "checked": 24839
+  },
+  {
+   "area": "negative",
+   "check_name": "products: product_width_cm below 0",
+   "kind": "fault",
+   "found": 0,
+   "checked": 24839
+  },
+  {
+   "area": "negative",
+   "check_name": "products: product_photos_qty below 0",
+   "kind": "fault",
+   "found": 0,
+   "checked": 24287
+  },
+  {
+   "area": "negative",
+   "check_name": "products: product_name_lenght below 0",
+   "kind": "fault",
+   "found": 0,
+   "checked": 24287
+  },
+  {
+   "area": "negative",
+   "check_name": "products: product_description_lenght below 0",
+   "kind": "fault",
+   "found": 0,
+   "checked": 24287
+  },
+  {
+   "area": "dates",
+   "check_name": "approved before purchase",
+   "kind": "fault",
+   "found": 0,
+   "checked": 73168
+  },
+  {
+   "area": "dates",
+   "check_name": "handed to carrier before purchase",
+   "kind": "fault",
+   "found": 8,
+   "checked": 71814
+  },
+  {
+   "area": "dates",
+   "check_name": "handed to carrier before approval",
+   "kind": "info",
+   "found": 516,
+   "checked": 71800
+  },
+  {
+   "area": "dates",
+   "check_name": "delivered before purchase",
+   "kind": "fault",
+   "found": 0,
+   "checked": 70852
+  },
+  {
+   "area": "dates",
+   "check_name": "delivered before handed to carrier",
+   "kind": "fault",
+   "found": 19,
+   "checked": 70851
+  },
+  {
+   "area": "dates",
+   "check_name": "estimated delivery before purchase",
+   "kind": "fault",
+   "found": 0,
+   "checked": 73248
+  },
+  {
+   "area": "payments",
+   "check_name": "payment differs from price + freight by more than 0.01",
+   "kind": "fault",
+   "found": 246,
+   "checked": 72615
+  }
+ ],
+ "tuning": {
+  "faults": 200,
+  "caught": {
+   "rules": 88,
+   "ml": 48,
+   "rules + ml": 88
+  }
+ },
+ "test": {
+  "faults": 400,
+  "clean": 25738,
+  "days": 123,
+  "fault_rate": 0.015303389700818732,
+  "pr_auc": {
+   "rules": 0.3539462298149669,
+   "ml": 0.128678191145466
+  },
+  "methods": {
+   "rules": {
+    "caught": 173,
+    "recall": 0.4325,
+    "clean_flagged": 238,
+    "clean_flagged_share": 0.009247027741083224,
+    "clean_flagged_per_day": 1.934959349593496,
+    "precision": 0.4209245742092457,
+    "by_type": {
+     "freight_high": {
+      "1": 0,
+      "2": 4,
+      "3": 4,
+      "4": 14
+     },
+     "price_wrong": {
+      "1": 0,
+      "2": 4,
+      "3": 5,
+      "4": 18
+     },
+     "weight_unit": {
+      "1": 2,
+      "2": 7,
+      "3": 17,
+      "4": 20
+     },
+     "payment_mismatch": {
+      "1": 17,
+      "2": 20,
+      "3": 20,
+      "4": 20
+     },
+     "freight_weight_misfit": {
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0
+     }
+    }
+   },
+   "ml": {
+    "caught": 102,
+    "recall": 0.255,
+    "clean_flagged": 324,
+    "clean_flagged_share": 0.01258839070634859,
+    "clean_flagged_per_day": 2.6341463414634148,
+    "precision": 0.23943661971830985,
+    "by_type": {
+     "freight_high": {
+      "1": 0,
+      "2": 2,
+      "3": 4,
+      "4": 16
+     },
+     "price_wrong": {
+      "1": 0,
+      "2": 1,
+      "3": 5,
+      "4": 20
+     },
+     "weight_unit": {
+      "1": 0,
+      "2": 2,
+      "3": 11,
+      "4": 16
+     },
+     "payment_mismatch": {
+      "1": 1,
+      "2": 6,
+      "3": 10,
+      "4": 7
+     },
+     "freight_weight_misfit": {
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0
+     }
+    }
+   },
+   "rules + ml": {
+    "caught": 174,
+    "recall": 0.435,
+    "clean_flagged": 254,
+    "clean_flagged_share": 0.009868676664853525,
+    "clean_flagged_per_day": 2.065040650406504,
+    "precision": 0.40654205607476634,
+    "by_type": {
+     "freight_high": {
+      "1": 0,
+      "2": 4,
+      "3": 4,
+      "4": 15
+     },
+     "price_wrong": {
+      "1": 0,
+      "2": 4,
+      "3": 5,
+      "4": 18
+     },
+     "weight_unit": {
+      "1": 2,
+      "2": 7,
+      "3": 17,
+      "4": 20
+     },
+     "payment_mismatch": {
+      "1": 17,
+      "2": 20,
+      "3": 20,
+      "4": 20
+     },
+     "freight_weight_misfit": {
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0
+     }
+    }
+   }
+  },
+  "overlap": {
+   "both": 95,
+   "neither": 220,
+   "ml_only": 7,
+   "rules_only": 78
+  }
+ },
+ "limitations": [
+  "The faults are simulated and were designed for this test. Real faults may look different.",
+  "Every method missed more than half of the faults. Subtle ones are mostly invisible at a 1% limit.",
+  "Freight and weight that do not fit together was a complete failure: each method caught 1 of 80.",
+  "Precision depends on the fault rate. If real faults are rarer than in the test, precision will be lower.",
+  "The forest flagged slightly more than 1% of clean orders in the test, although it was tuned to 1%.",
+  "Only one ML method was tried. Another model, or a rule for the usual freight at a given weight, might do better.",
+  "May to August 2018 is now used up, so a new idea needs different test data.",
+  "Orders with no items cannot be scored."
+ ]
+}

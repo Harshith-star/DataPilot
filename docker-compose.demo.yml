@@ -33,6 +33,7 @@ services:
     volumes:
       - ./dashboard:/dashboard:ro
       - ./demo/evaluation.json:/demo/evaluation.json:ro
+      - ./demo/ecommerce.json:/demo/ecommerce.json:ro
       - ./app/schema.sql:/demo/schema.sql:ro   # the last two are for the tests
       - ./demo/demo.sql:/demo/demo.sql:ro
     ports:

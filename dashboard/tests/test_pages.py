@@ -28,7 +28,7 @@ def rows(conn, sql):
         return cur.fetchall()
 
 
-@pytest.mark.parametrize("name", ["app.py", "runs.py", "incident.py", "evaluation.py"])
+@pytest.mark.parametrize("name", ["app.py", "runs.py", "incident.py", "evaluation.py", "ecommerce.py"])
 def test_page_opens_without_errors_or_changes(saved, name):
     tables = ("daily_summary", "findings", "investigations", "investigation_steps")
     before = [rows(saved, f"SELECT * FROM {t} ORDER BY 1, 2, 3") for t in tables]
@@ -123,13 +123,22 @@ def test_database_down(monkeypatch, name):
 
 @pytest.mark.parametrize("content, message", [(None, "missing or damaged"), ("{", "missing or damaged"),
                                               ("{}", "incomplete"), ('{"detector": []}', "incomplete")])
-def test_bad_evaluation_file(monkeypatch, tmp_path, content, message):
-    path = tmp_path / "evaluation.json"
+@pytest.mark.parametrize("name", ["evaluation", "ecommerce"])
+def test_bad_saved_file(monkeypatch, tmp_path, name, content, message):
     if content is not None:
-        path.write_text(content)
-    monkeypatch.setenv("EVALUATION_FILE", str(path))
-    page = open_page("evaluation.py")
+        (tmp_path / f"{name}.json").write_text(content)
+    monkeypatch.setenv("SAVED_DIR", str(tmp_path))
+    page = open_page(f"{name}.py")
     assert message in page.error[0].value and not page.exception
+
+
+def test_ecommerce_page_shows_the_saved_totals():
+    page = open_page("ecommerce.py")
+    text = text_of(page)
+    assert not page.exception and not page.error
+    assert [m.value for m in page.metric[:2]] == ["43%", "26%"]
+    for wanted in ("173 of 400", "102 of 400", "17/20", "554", "CC BY", "simulated"):
+        assert wanted in text.replace("\\", ""), wanted
 
 
 def test_metrics_use_only_earlier_days_of_the_same_type(saved):

@@ -84,6 +84,7 @@ services:
     volumes:
       - ./dashboard:/dashboard:ro
       - ./demo/evaluation.json:/demo/evaluation.json:ro
+      - ./demo/ecommerce.json:/demo/ecommerce.json:ro
     ports:
       - "127.0.0.1:${DASHBOARD_PORT:-8501}:8501"   # this computer only: there is no login
     mem_limit: 1g
@@ -107,6 +108,7 @@ services:
     volumes:
       - ./ecommerce:/ecommerce:ro
       - ./data/olist_evaluation:/data/olist_evaluation
+      - ./demo:/demo   # written by export_demo.py
     command: ["python", "compare.py"]
 
 volumes:

@@ -1,4 +1,3 @@
-import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -6,27 +5,7 @@ import charts
 import data
 
 data.start_page("Evaluation", "Saved scores. Faults and delivery logs are simulated, and the test sets are small.")
-result = data.stop_on_error(data.load_evaluation)
-colour = charts.colours()
-
-
-def bars(rows, first, second):
-    """Share correct per row for two named series. rows: [(label, series, right, total)]"""
-    frame = pd.DataFrame(rows, columns=["label", "series", "right", "total"])
-    frame["share"] = frame["right"] / frame["total"]
-    frame["count"] = [f"{r} of {t}" for r, t in zip(frame["right"], frame["total"])]
-    order = list(dict.fromkeys(frame["label"]))
-    base = alt.Chart(frame).encode(
-        y=alt.Y("label:N", sort=order, title=None, axis=alt.Axis(ticks=False, domain=False, labelLimit=200, labelPadding=8),
-                scale=alt.Scale(paddingInner=0.35)),
-        yOffset=alt.YOffset("series:N", sort=[first, second], scale=alt.Scale(paddingInner=0.15)),
-        x=alt.X("share:Q", title=None, scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format="%", tickCount=5)),
-        tooltip=[alt.Tooltip("label:N", title="Type"), alt.Tooltip("series:N", title="Method"),
-                 alt.Tooltip("count:N", title="Correct")])
-    bar = base.mark_bar(cornerRadiusEnd=4).encode(color=alt.Color(
-        "series:N", title=None, sort=[first, second],
-        scale=alt.Scale(domain=[first, second], range=[colour["first"], colour["second"]])))
-    charts.show(bar.properties(height=52 * len(order) + 40), colour)
+result = data.stop_on_error(lambda: data.load_saved("evaluation.json"))
 
 
 def split(text):
@@ -59,8 +38,8 @@ try:
                "ML added nothing useful on the tuning data, so it is not in the final detector.")
     st.subheader("Faults caught, by type")
     faults = [f for f in data.CAUSES if f in v2["recall_by_fault"]]
-    bars([(data.CAUSES[f], name, *split(r["recall_by_fault"][f])) for f in faults
-          for name, r in (("Version 1", v1), ("Version 2", v2))], "Version 1", "Version 2")
+    charts.bars([(data.CAUSES[f], name, *split(r["recall_by_fault"][f])) for f in faults
+                 for name, r in (("Version 1", v1), ("Version 2", v2))], "Version 1", "Version 2")
     st.dataframe(pd.DataFrame([{"Fault": data.CAUSES[f], "Version 1": v1["recall_by_fault"][f],
                                 "Version 2": v2["recall_by_fault"][f]} for f in faults]), hide_index=True)
 
@@ -75,8 +54,8 @@ try:
     st.subheader("Correct cause, by type")
     types = [t for t in data.CAUSES if t in agent["by_type"]]
     names = {**data.CAUSES, "no_fault_or_unclear": "No fault (clean days)"}
-    bars([(names[t], name, *split(agent["by_type"][t][key])) for t in types
-          for name, key in (("Agent", "agent"), ("Baseline", "baseline"))], "Agent", "Baseline")
+    charts.bars([(names[t], name, *split(agent["by_type"][t][key])) for t in types
+                 for name, key in (("Agent", "agent"), ("Baseline", "baseline"))], "Agent", "Baseline")
     st.dataframe(pd.DataFrame([{"True cause": names[t], "Agent": agent["by_type"][t]["agent"],
                                 "Baseline": agent["by_type"][t]["baseline"]} for t in types]), hide_index=True)
 

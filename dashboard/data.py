@@ -117,8 +117,9 @@ def save_decision(investigation, decision, note):
         conn.close()
 
 
-def load_evaluation():
-    return json.loads(Path(os.environ.get("EVALUATION_FILE", "/demo/evaluation.json")).read_text())
+def load_saved(name):
+    """Saved totals: evaluation.json or ecommerce.json."""
+    return json.loads(Path(os.environ.get("SAVED_DIR", "/demo"), name).read_text())
 
 
 def plain(text):

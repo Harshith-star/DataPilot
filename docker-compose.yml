@@ -1,0 +1,51 @@
+name: datapilot
+
+services:
+  db:
+    image: postgres:16.6-bookworm
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app: &app
+    build: .
+    image: datapilot-app:0.2.0
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTEST_ADDOPTS: "-p no:cacheprovider"
+    volumes:
+      - ./app:/app:ro   # code changes need no rebuild
+      - ./data/raw:/data/raw:ro   # read-only: raw files can never be modified
+      - ./data/scenarios:/data/scenarios:ro
+    mem_limit: 3g
+    command: ["python", "pipeline.py", "2024-01-10"]
+
+  # Only for injecting faults and evaluating. The true labels are in
+  # data/evaluation, which the app service above cannot see.
+  lab:
+    <<: *app
+    profiles: ["lab"]
+    volumes:
+      - ./app:/app:ro
+      - ./data/raw:/data/raw:ro
+      - ./data/scenarios:/data/scenarios
+      - ./data/evaluation:/data/evaluation
+    command: ["python", "evaluate.py"]
+
+volumes:
+  pgdata:

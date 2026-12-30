@@ -38,6 +38,7 @@ case = found.get((scenario, day))
 
 st.subheader("What the detector found")
 findings = data.stop_on_error(lambda: data.load_findings(scenario, day))
+findings["What was found"] = [data.readable(r, m) for r, m in zip(findings["Rule"], findings["What was found"])]
 st.dataframe(findings, hide_index=True, width="stretch")
 
 st.subheader("Metrics compared with usual")

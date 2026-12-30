@@ -141,6 +141,26 @@ def test_ecommerce_page_shows_the_saved_totals():
         assert wanted in text.replace("\\", ""), wanted
 
 
+@pytest.mark.parametrize("rule, message, shown", [
+    ("null_pct", "total_amount is 80.00, usually 0.00 over 20 earlier days", "80% of total_amount values are empty, usually 0%"),
+    ("null_pct", "Airport_fee is 15.07, usually 4.79 over 20 earlier days", "15.07% of Airport_fee values are empty, usually 4.79%"),
+    ("null_pct", "some other wording", "some other wording"),
+    ("value_shift", "raw_mean_fare is 21.90, usually 17.85 over 20 earlier days",
+     "raw_mean_fare is 21.90, usually 17.85 over 20 earlier days")])
+def test_null_findings_are_reworded(rule, message, shown):
+    assert data.readable(rule, message) == shown
+
+
+def test_incident_rewords_nulls_but_not_the_agents_quotes(saved):
+    before = rows(saved, "SELECT * FROM findings ORDER BY 1, 2, 3, 4, 5, 6")
+    day = rows(saved, "SELECT scenario_id, run_date FROM findings WHERE message LIKE 'total_amount is 80.00%'")[0]
+    page = open_page("incident.py")
+    page.selectbox[0].set_value(data.run_key(*day)).run()
+    assert list(page.dataframe[0].value["What was found"]) == ["80% of total_amount values are empty, usually 0%"]
+    assert any("total_amount is 80.00, usually 0.00" in c.value for c in page.code)  # quote and tool output as saved
+    assert rows(saved, "SELECT * FROM findings ORDER BY 1, 2, 3, 4, 5, 6") == before
+
+
 def test_metrics_use_only_earlier_days_of_the_same_type(saved):
     runs = data.load_runs()
     run = runs[(runs["source"] == data.COPY) & (runs["run_date"].astype(str) == "2024-04-10")].iloc[0]

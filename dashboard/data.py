@@ -91,6 +91,15 @@ def load_findings(scenario, day):
         ORDER BY 1, 2""", (scenario, day))
 
 
+def readable(rule, message):
+    """Reword a saved null_pct message for display. Anything else is returned as it is."""
+    found = re.match(r"(\w+) is ([\d.]+), usually ([\d.]+) over", message) if rule == "null_pct" else None
+    if not found:
+        return message
+    column, now, usual = found[1], float(found[2]), float(found[3])
+    return f"{now:.10g}% of {column} values are empty, usually {usual:.10g}%"
+
+
 def load_investigations():
     """The newest finished attempt for each run, or the newest attempt if none finished."""
     return query("""SELECT DISTINCT ON (scenario_id, run_date) * FROM investigations

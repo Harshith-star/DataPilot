@@ -1,4 +1,4 @@
-"""Write the totals for the dashboard's E-commerce page: python export_demo.py
+"""Write the totals for the dashboard's two E-commerce pages: python export_demo.py
 
 /demo/ecommerce.json holds totals from saved results. It has no labels, order
 IDs or Olist rows. Nothing is recalculated and no saved result is changed.

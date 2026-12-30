@@ -85,10 +85,18 @@ docker compose -f docker-compose.demo.yml down
 
 The demo has its own project name and keeps its database in memory, so it cannot touch a full installation. Review decisions last until you stop it. If port 8502 is taken, set `DASHBOARD_PORT` to another one.
 
+The sidebar groups the pages by dataset.
+
+**NYC Taxi**
+
 - **Runs:** daily volume with flagged days marked, filters and a table.
 - **Incident:** findings, metrics compared with usual, the agent's diagnosis, evidence and steps, and a review form.
 - **Evaluation:** both detector versions, the agent against a simple baseline, and limitations.
-- **E-commerce:** Olist data quality, rules against Isolation Forest, and limitations.
+
+**E-commerce**
+
+- **Data quality:** Olist orders loaded, checks with problems, information only, and checks that found nothing.
+- **Rules vs ML:** rules against Isolation Forest, faults caught by type and severity, and limitations.
 
 The dashboard never calls Gemini.
 
@@ -167,7 +175,7 @@ This part needs only the `.env` file and the built image, not the taxi data.
    docker compose run --rm ecommerce-lab python compare.py test
    ```
 
-4. Rebuild the E-commerce page's totals.
+4. Rebuild the totals for both E-commerce pages.
 
    ```
    docker compose run --rm ecommerce-lab python export_demo.py

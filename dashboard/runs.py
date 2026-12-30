@@ -4,7 +4,7 @@ import streamlit as st
 import charts
 import data
 
-data.start_page("Runs", "Daily taxi-trip loads, January to April 2024. Flags come from the final detector: "
+data.start_page("Runs", "NYC taxi: daily trip loads, January to April 2024. Flags come from the final detector: "
                 "the version 2 rules.")
 runs = data.stop_on_error(data.load_runs)
 if runs.empty:

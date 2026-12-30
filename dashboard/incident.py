@@ -5,7 +5,7 @@ import streamlit as st
 
 import data
 
-data.start_page("Incident", "One flagged run and what the agent concluded. Everything here was saved earlier; "
+data.start_page("Incident", "NYC taxi: one flagged run and what the agent concluded. Everything here was saved earlier; "
                 "opening this page does not start an investigation.")
 runs = data.stop_on_error(data.load_runs)
 investigations = data.stop_on_error(data.load_investigations)

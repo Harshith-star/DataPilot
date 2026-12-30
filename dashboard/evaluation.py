@@ -4,7 +4,7 @@ import streamlit as st
 import charts
 import data
 
-data.start_page("Evaluation", "Saved scores. Faults and delivery logs are simulated, and the test sets are small.")
+data.start_page("Evaluation", "NYC taxi: saved scores. Faults and delivery logs are simulated, and the test sets are small.")
 result = data.stop_on_error(lambda: data.load_saved("evaluation.json"))
 
 

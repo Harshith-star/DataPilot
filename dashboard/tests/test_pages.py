@@ -28,13 +28,21 @@ def rows(conn, sql):
         return cur.fetchall()
 
 
-@pytest.mark.parametrize("name", ["app.py", "runs.py", "incident.py", "evaluation.py", "ecommerce.py"])
+@pytest.mark.parametrize("name", ["app.py", "runs.py", "incident.py", "evaluation.py", "data_quality.py", "ecommerce.py"])
 def test_page_opens_without_errors_or_changes(saved, name):
     tables = ("daily_summary", "findings", "investigations", "investigation_steps")
     before = [rows(saved, f"SELECT * FROM {t} ORDER BY 1, 2, 3") for t in tables]
     page = open_page(name)
     assert not page.exception and not page.error
     assert [rows(saved, f"SELECT * FROM {t} ORDER BY 1, 2, 3") for t in tables] == before
+
+
+@pytest.mark.parametrize("name, title, dataset", [
+    ("runs.py", "Runs", "NYC taxi"), ("incident.py", "Incident", "NYC taxi"),
+    ("evaluation.py", "Evaluation", "NYC taxi"), ("data_quality.py", "Data quality", "Olist"), ("ecommerce.py", "Rules vs ML", "Olist")])
+def test_each_page_names_its_dataset(saved, name, title, dataset):
+    page = open_page(name)
+    assert page.title[0].value == title and dataset in page.caption[0].value
 
 
 def test_runs_filters(saved):
@@ -123,22 +131,34 @@ def test_database_down(monkeypatch, name):
 
 @pytest.mark.parametrize("content, message", [(None, "missing or damaged"), ("{", "missing or damaged"),
                                               ("{}", "incomplete"), ('{"detector": []}', "incomplete")])
-@pytest.mark.parametrize("name", ["evaluation", "ecommerce"])
-def test_bad_saved_file(monkeypatch, tmp_path, name, content, message):
+@pytest.mark.parametrize("name, file", [("evaluation", "evaluation"), ("data_quality", "ecommerce"), ("ecommerce", "ecommerce")])
+def test_bad_saved_file(monkeypatch, tmp_path, name, file, content, message):
     if content is not None:
-        (tmp_path / f"{name}.json").write_text(content)
+        (tmp_path / f"{file}.json").write_text(content)
     monkeypatch.setenv("SAVED_DIR", str(tmp_path))
     page = open_page(f"{name}.py")
     assert message in page.error[0].value and not page.exception
 
 
-def test_ecommerce_page_shows_the_saved_totals():
+def test_rules_vs_ml_page_shows_the_saved_totals():
     page = open_page("ecommerce.py")
     text = text_of(page)
     assert not page.exception and not page.error
     assert [m.value for m in page.metric[:2]] == ["43%", "26%"]
-    for wanted in ("173 of 400", "102 of 400", "17/20", "554", "CC BY", "simulated"):
+    for wanted in ("173 of 400", "102 of 400", "17/20", "CC BY-NC-SA 4.0", "Olist", "simulated", "Limitations"):
         assert wanted in text.replace("\\", ""), wanted
+    assert "554" not in text  # data quality has its own page
+
+
+def test_data_quality_page_shows_the_saved_totals():
+    page = open_page("data_quality.py")
+    text = text_of(page).replace("\\", "")
+    assert not page.exception and not page.error
+    assert [m.value for m in page.metric] == ["14 of 68", "99,441"]
+    assert [len(d.value) for d in page.dataframe] == [14, 6, 54]  # problems, information only, found nothing
+    for wanted in ("554", "Information only", "CC BY-NC-SA 4.0", "Olist"):
+        assert wanted in text, wanted
+    assert "173 of 400" not in text
 
 
 @pytest.mark.parametrize("rule, message, shown", [

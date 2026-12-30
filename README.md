@@ -116,7 +116,7 @@ The sidebar groups the pages by dataset. The dashboard only shows saved results 
 
 **Evaluation, detector:** version 2 wrongly flagged no clean days, but caught fewer faults than version 1.
 
-![Evaluation page: version 2 rules flagged 0 of 30 clean days and caught 80% of faults with 100% precision, with a chart of faults caught by type for both versions](docs/screenshots/evaluation-detector.png)
+![Evaluation page: version 2 rules flagged 0 of 30 clean days and caught 80% of faults with 100% precision, with a table of scores for rules, ML and both](docs/screenshots/evaluation-detector.png)
 
 **Evaluation, agent:** the agent beat the baseline on missing rows and clean days, and tied on the rest.
 
@@ -128,9 +128,9 @@ The sidebar groups the pages by dataset. The dashboard only shows saved results 
 
 ![Data quality page: 99,441 orders loaded and 14 of 68 checks with problems, such as 554 products with no category](docs/screenshots/data-quality.png)
 
-**Rules vs ML:** the two methods side by side, by fault type and severity.
+**Rules vs ML:** the two methods side by side, overall and by fault type.
 
-![Rules vs ML page: rules caught 173 of 400 faults and Isolation Forest caught 102, with a chart and table by fault type and severity](docs/screenshots/rules-vs-ml.png)
+![Rules vs ML page: rules caught 173 of 400 faults and Isolation Forest caught 102, with a comparison table and a chart by fault type](docs/screenshots/rules-vs-ml.png)
 
 ## Detection methods and ML
 
